@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GH_43</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GH_43">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14171c">
+<link rel="manifest" href='data:application/manifest+json,{"name":"GH_43","short_name":"GH_43","start_url":".","display":"standalone","background_color":"%2314171c","theme_color":"%2314171c"}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14171c; --panel:#1b1f27; --panel-2:#20242e; --line:#2c313c;
+    --text:#eeeae2; --muted:#8b93a1; --amber:#e8a33d; --amber-dim:#3a2f1c;
+    --green:#6fcf97; --red:#e2695b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--amber);color:#14171c;}
+
+  header{padding:32px 28px 22px;border-bottom:1px solid var(--line);
+    background:repeating-linear-gradient(90deg, transparent 0 38px, var(--line) 38px 39px);}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+  h1{font-family:'Fraunces',serif;font-size:clamp(28px,5vw,42px);font-weight:700;margin:0 0 8px;letter-spacing:-.01em;}
+  header p{margin:0;color:var(--muted);max-width:680px;font-size:14px;line-height:1.6;}
+  .key-warning{margin-top:14px;background:var(--amber-dim);border:1px solid #5a481f;color:#f0c374;padding:10px 14px;border-radius:8px;font-size:12.5px;line-height:1.6;max-width:680px;}
+
+  main{max-width:900px;margin:0 auto;padding:26px;display:flex;flex-direction:column;gap:22px;}
+
+  section.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;}
+  .panel h2{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px;}
+  .step-num{background:var(--amber);color:#1a1305;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .panel .sub{color:var(--muted);font-size:12.5px;margin:0 0 14px;line-height:1.5;}
+
+  label{display:block;font-size:11.5px;font-family:'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px;}
+  label:first-child{margin-top:0;}
+  input[type=text], input[type=password], textarea, select{
+    width:100%;background:#0f1116;border:1px solid var(--line);border-radius:6px;color:var(--text);
+    padding:9px 10px;font-family:'Inter',sans-serif;font-size:13.5px;
+  }
+  textarea{resize:vertical;min-height:110px;font-family:'IBM Plex Mono',monospace;font-size:12.8px;line-height:1.6;}
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--amber);outline-offset:0;border-color:var(--amber);}
+
+  .btn{background:var(--amber);color:#1a1305;border:none;border-radius:6px;padding:10px 16px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Inter',sans-serif;}
+  .btn:hover{filter:brightness(1.08);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+  .btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text);}
+  .btn.secondary:hover{border-color:var(--amber);color:var(--amber);}
+  .btn.small{padding:6px 12px;font-size:12.5px;}
+  .btn-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+
+  .ratio-grid, .model-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .ratio-opt{border:1px solid var(--line);background:var(--panel-2);color:var(--muted);border-radius:6px;padding:8px 10px;font-size:12px;font-family:'IBM Plex Mono',monospace;cursor:pointer;display:flex;align-items:center;gap:6px;}
+  .ratio-opt .swatch{display:inline-block;background:var(--muted);border-radius:1px;}
+  .ratio-opt.active{border-color:var(--green);color:var(--green);}
+  .ratio-opt.active .swatch{background:var(--green);}
+  .model-opt{flex:1;min-width:170px;border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:12px;cursor:pointer;}
+  .model-opt.active{border-color:var(--amber);background:var(--amber-dim);}
+  .model-opt .mname{font-weight:600;font-size:13.5px;color:var(--text);}
+  .model-opt.active .mname{color:var(--amber);}
+  .model-opt .mdesc{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4;}
+
+  .output-box{background:#0f1116;border:1px solid var(--line);border-radius:8px;padding:16px;font-family:'IBM Plex Mono',monospace;font-size:12.6px;white-space:pre-wrap;line-height:1.7;color:#d9d4c9;max-height:360px;overflow-y:auto;}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+  .gcard{border:1px solid var(--line);background:var(--panel-2);border-radius:8px;overflow:hidden;position:relative;}
+  .gcard .slate{position:absolute;top:8px;left:8px;background:var(--amber);color:#1a1305;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;padding:2px 8px;border-radius:4px;z-index:2;}
+  .gcard img{width:100%;display:block;background:#0f1116;}
+  .gcard .meta{padding:10px 12px;}
+  .gcard .meta .loc{font-size:12.5px;color:var(--text);font-weight:600;}
+  .gcard .meta .chars{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .gcard .status{padding:24px 12px;text-align:center;color:var(--muted);font-size:12.5px;}
+  .spinner{width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--amber);border-radius:50%;margin:0 auto 10px;animation:spin .8s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .err-box{color:var(--red);font-size:12px;padding:10px 12px;}
+
+  .hint{font-size:11.5px;color:var(--muted);margin-top:4px;}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:#0c1a12;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;}
+  .toast.show{opacity:1;}
+  .toast.err{background:var(--red);color:#2a0d09;}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Story → Scenes → Images</div>
+  <h1>GH_43</h1>
+  <p>Poori story aur character prompts paste karein — ye khud scenes mein todega, location consistent rakhega, aur har scene ki image Nano Banana Pro / Nano Banana 2 se generate karega.</p>
+  <div class="key-warning">⚠️ Google AI Studio API key chahiye (<a href="https://aistudio.google.com/apikey" target="_blank" style="color:#f0c374;">aistudio.google.com/apikey</a> se free milti hai). Key sirf browser se Google ko jati hai, page band hone par save nahi rehti.</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2><span class="step-num">1</span>API Key</h2>
+    <input type="password" id="apiKey" placeholder="AIza...">
+  </section>
+
+  <section class="panel">
+    <h2><span class="step-num">2</span>Full Story</h2>
+    <p class="sub">Poori kahani yahan paste karein</p>
+    <textarea id="storyText" placeholder="Ek raat Zara library mein akeli baithi kitaab parh rahi thi..."></textarea>
+  </section>
+
+  <section class="panel">
+    <h2><span class="step-num">3</span>Character Prompts</h2>
+    <p class="sub">Har character ka naam aur text description — ek character ke baad ek blank line chor kar. Format: "Naam: description"</p>
+    <textarea id="charPrompts" placeholder="Zara: 24 saal, kaale ghane baal, brown eyes, red jacket, jeans
+
+Ahmed: 30 saal, dari, blue shirt, lamba qad"></textarea>
+  </section>
+
+  <section class="panel">
+    <div class="btn-row" style="margin-top:0;">
+      <button class="btn" id="breakdownBtn">📖 Scenes Banayein</button>
+    </div>
+  </section>
+
+  <section class="panel" id="outputSection">
+    <h2>Scene Breakdown</h2>
+    <p class="sub">Ye scenes story se automatically nikale gaye hain — location apni taraf se consistent rakhi gayi hai, sirf zaroorat par badli hai.</p>
+    <div class="output-box" id="breakdownBox">"📖 Scenes Banayein" dabane ke baad yahan har scene ka prompt dikhega.</div>
+  </section>
+
+  <section class="panel" id="genSection">
+    <h2><span class="step-num">4</span>Aspect Ratio</h2>
+    <div class="ratio-grid" id="ratioGrid"></div>
+
+    <h2 style="margin-top:20px;"><span class="step-num">5</span>Model</h2>
+    <div class="model-grid" id="modelGrid"></div>
+
+    <div class="btn-row">
+      <button class="btn" id="genBtn">🎬 Tamam Images Generate Karein</button>
+    </div>
+  </section>
+
+  <section class="panel" id="gallerySection" style="display:none;">
+    <h2>Generated Scenes</h2>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MODELS = [
+  {id:'gemini-3-pro-image-preview', name:'Nano Banana Pro', desc:'Best quality, 4K, strong detail — thora slow'},
+  {id:'gemini-3.1-flash-image', name:'Nano Banana 2', desc:'Fast, general-purpose, 4K generation'},
+];
+const RATIOS = [
+  {label:'1:1', w:14,h:14},{label:'4:3', w:16,h:12},{label:'3:4', w:12,h:16},
+  {label:'16:9', w:18,h:10},{label:'9:16', w:10,h:18},{label:'3:2', w:15,h:10},
+  {label:'2:3', w:10,h:15},{label:'21:9', w:20,h:9},
+];
+const TEXT_MODEL = 'gemini-3.5-flash';
+
+let selectedModel = MODELS[0].id;
+let selectedRatio = '16:9';
+let scenes = []; // {scene_number, location, characters[], description}
+let charBlocks = []; // {name, prompt}
+
+const el = id=>document.getElementById(id);
+const toast = el('toast');
+function showToast(msg, isErr){
+  toast.textContent = msg;
+  toast.className = 'toast show' + (isErr?' err':'');
+  setTimeout(()=>toast.className='toast', 2400);
+}
+function escapeHtml(s){return (s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function renderRatios(){
+  const grid = el('ratioGrid'); grid.innerHTML='';
+  RATIOS.forEach(r=>{
+    const d = document.createElement('div');
+    d.className = 'ratio-opt' + (r.label===selectedRatio?' active':'');
+    d.innerHTML = `<span class="swatch" style="width:${r.w}px;height:${r.h}px;"></span>${r.label}`;
+    d.onclick = ()=>{selectedRatio=r.label; renderRatios();};
+    grid.appendChild(d);
+  });
+}
+function renderModels(){
+  const grid = el('modelGrid'); grid.innerHTML='';
+  MODELS.forEach(m=>{
+    const d = document.createElement('div');
+    d.className = 'model-opt' + (m.id===selectedModel?' active':'');
+    d.innerHTML = `<div class="mname">${m.name}</div><div class="mdesc">${m.desc}</div>`;
+    d.onclick = ()=>{selectedModel=m.id; renderModels();};
+    grid.appendChild(d);
+  });
+}
+renderRatios(); renderModels();
+
+function parseCharacterBlocks(text){
+  return text.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(block=>{
+    const firstLine = block.split('\n')[0];
+    const colonIdx = firstLine.indexOf(':');
+    let name, prompt;
+    if(colonIdx > -1 && colonIdx < 40){
+      name = firstLine.slice(0, colonIdx).trim();
+      prompt = block;
+    } else {
+      name = firstLine.trim();
+      prompt = block;
+    }
+    return {name, prompt};
+  });
+}
+
+el('breakdownBtn').addEventListener('click', async ()=>{
+  const apiKey = el('apiKey').value.trim();
+  const story = el('storyText').value.trim();
+  const charText = el('charPrompts').value.trim();
+
+  if(!apiKey){ showToast('API key daalein', true); return; }
+  if(!story){ showToast('Story likhein', true); return; }
+  if(!charText){ showToast('Character prompts likhein', true); return; }
+
+  charBlocks = parseCharacterBlocks(charText);
+  const names = charBlocks.map(c=>c.name);
+
+  el('breakdownBtn').disabled = true;
+  el('breakdownBtn').textContent = '⏳ Scenes ban rahe hain...';
+
+  const instruction = `Neeche ek story di gayi hai, aur uske characters ke naam: ${names.join(', ')}.
+Is story ko sequential visual scenes mein todein, jo image-generation ke liye istamaal honge.
+QAWAID:
+- Location har scene mein consistent rakhein jab tak story mein zaroori tabdeeli na ho — tab hi location change karein.
+- Har scene mein sirf woh characters list karein jo waqai us scene mein maujood hain (naam bilkul wahi likhein jo diye gaye hain).
+- Description mein sirf action/visual detail likhein, character ki poori description dobara mat likhein.
+- Scenes ki tarteeb story ke order mein honi chahiye.
+
+STORY:
+${story}`;
+
+  const schema = {
+    type:'object',
+    properties:{
+      scenes:{
+        type:'array',
+        items:{
+          type:'object',
+          properties:{
+            scene_number:{type:'integer'},
+            location:{type:'string'},
+            characters:{type:'array', items:{type:'string'}},
+            description:{type:'string'}
+          },
+          required:['scene_number','location','characters','description']
+        }
+      }
+    },
+    required:['scenes']
+  };
+
+  try{
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL}:generateContent`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+      body: JSON.stringify({
+        contents:[{parts:[{text:instruction}]}],
+        generationConfig:{responseMimeType:'application/json', responseSchema:schema}
+      })
+    });
+    const data = await resp.json();
+    if(!resp.ok) throw new Error(data?.error?.message || `Request failed (${resp.status})`);
+    const textOut = data?.candidates?.[0]?.content?.parts?.find(p=>p.text)?.text;
+    if(!textOut) throw new Error('Model ne scenes nahi diye');
+    const parsed = JSON.parse(textOut);
+    scenes = parsed.scenes || [];
+    if(!scenes.length) throw new Error('Koi scene nahi bana');
+
+    renderBreakdown();
+    el('outputSection').style.display = 'block';
+    el('genSection').style.display = 'block';
+    showToast(`${scenes.length} scenes ban gaye`);
+  }catch(err){
+    showToast(err.message || 'Breakdown fail ho gaya', true);
+  }finally{
+    el('breakdownBtn').disabled = false;
+    el('breakdownBtn').textContent = '📖 Scenes Banayein';
+  }
+});
+
+function sceneToText(s){
+  return `SCENE ${s.scene_number}
+LOCATION: ${s.location}
+CHARACTERS: ${s.characters.join(', ') || '—'}
+ACTION: ${s.description}`;
+}
+
+function renderBreakdown(){
+  el('breakdownBox').textContent = scenes.map(sceneToText).join('\n\n');
+}
+
+el('genBtn').addEventListener('click', async ()=>{
+  const apiKey = el('apiKey').value.trim();
+  if(!apiKey){ showToast('API key daalein', true); return; }
+  if(!scenes.length){ showToast('Pehle scenes banayein', true); return; }
+
+  el('gallerySection').style.display = 'block';
+  el('gallery').innerHTML = '';
+  el('genBtn').disabled = true;
+
+  for(const s of scenes){
+    const card = addGalleryCard(s);
+    try{
+      const relevantChars = charBlocks.filter(c => s.characters.some(n => n.toLowerCase() === c.name.toLowerCase()));
+      let promptText = `Generate a single scene image.\nLocation: ${s.location}\nAction: ${s.description}\n`;
+      if(relevantChars.length){
+        promptText += `\nCharacters present in this scene — keep each one's appearance exactly consistent with their description:\n`;
+        relevantChars.forEach(c=>{ promptText += `- ${c.prompt}\n`; });
+      }
+      promptText += `\nAspect ratio: ${selectedRatio}.`;
+
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},
+        body: JSON.stringify({
+          contents:[{parts:[{text:promptText}]}],
+          generationConfig:{responseModalities:['TEXT','IMAGE'], imageConfig:{aspectRatio:selectedRatio}}
+        })
+      });
+      const data = await resp.json();
+      if(!resp.ok) throw new Error(data?.error?.message || `Request failed (${resp.status})`);
+      const cparts = data?.candidates?.[0]?.content?.parts || [];
+      const imgPart = cparts.find(p=>p.inlineData);
+      if(!imgPart){
+        const textPart = cparts.find(p=>p.text);
+        throw new Error(textPart?.text?.slice(0,180) || 'Image nahi mili');
+      }
+      const dataUrl = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
+      finalizeGalleryCard(card, dataUrl, s);
+    }catch(err){
+      errGalleryCard(card, err.message || 'Fail ho gaya');
+    }
+  }
+
+  el('genBtn').disabled = false;
+  showToast('Sab scenes process ho gaye');
+});
+
+function addGalleryCard(s){
+  const gallery = el('gallery');
+  const card = document.createElement('div');
+  card.className='gcard';
+  card.innerHTML = `
+    <div class="slate">SCENE ${s.scene_number}</div>
+    <div class="status"><div class="spinner"></div>Generate ho raha hai...</div>
+    <div class="meta">
+      <div class="loc">${escapeHtml(s.location)}</div>
+      <div class="chars">${escapeHtml(s.characters.join(', ') || '—')}</div>
+    </div>`;
+  gallery.appendChild(card);
+  return card;
+}
+function finalizeGalleryCard(card, dataUrl, s){
+  card.querySelector('.status').outerHTML = `<img src="${dataUrl}">`;
+  const meta = card.querySelector('.meta');
+  const btnRow = document.createElement('div');
+  btnRow.className='btn-row';
+  btnRow.innerHTML = `<button class="btn small secondary">Download</button>`;
+  btnRow.querySelector('button').onclick = ()=>{
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `Scene ${s.scene_number} image.png`;
+    a.click();
+  };
+  meta.appendChild(btnRow);
+}
+function errGalleryCard(card, msg){
+  card.querySelector('.status').outerHTML = `<div class="err-box">⚠️ ${escapeHtml(msg)}</div>`;
+}
+</script>
+</body>
+</html>
